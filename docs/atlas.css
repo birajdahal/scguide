@@ -1,0 +1,50 @@
+[hidden]{display:none!important}
+.brand img{width:57px;height:65px}
+header.wrap,#atlasPanel,.intro{width:min(96vw,1520px);position:relative;left:50%;transform:translateX(-50%);margin:0}
+.intro{border-radius:0 0 14px 14px;padding-top:1px}
+#atlasPanel{z-index:2;background:white}
+.mapbar,.modes,.legend,.legend span{display:flex;align-items:center}
+.mapbar{justify-content:space-between;gap:12px;padding:10px 0 12px;border-top:1px solid #dce6dc}
+.modes{background:#edf2ed;padding:4px;border-radius:10px;gap:2px}
+.modes button{padding:9px 16px;border-radius:7px;font-size:15px;gap:8px}
+.modes [aria-pressed=true]{background:#174735;color:white}
+.modes b{font-size:12px;border-radius:20px;background:#fff9;padding:2px 6px;color:#143e33}
+#hint,.legend{font-size:14px;color:#476354;gap:20px}
+.legend span{gap:7px}
+.legend span:before{content:'';background:var(--color);width:11px;height:11px;border-radius:100%}
+.legend span:first-child,.kind0{--color:#125c99}
+.legend span:nth-child(2),.kind1{--color:#13643e}
+.legend span:last-child,.kind2{--color:#c14b17}
+.finder{position:relative;width:min(260px,30%);z-index:8}
+.finder input{width:100%;border:1px solid #adc3b6;border-radius:8px;padding:10px 14px}
+#found{position:absolute;background:white;right:0;top:100%;min-width:100%;width:min(340px,90vw);box-shadow:0 4px 18px #102e3033;padding:8px;border-radius:10px}
+#found button{padding:10px;font-size:15px;width:100%;text-align:left}
+#found button:hover,#found button:focus{background:#eef4ed}
+#mapbox{aspect-ratio:1000/445;overflow:hidden;touch-action:none;user-select:none;border-radius:13px 13px 0 0;background:#dce9ef;isolation:isolate}
+#base,#points{position:absolute;inset:0}
+#base{transform-origin:0 0}
+#mapObj{height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
+#points{pointer-events:none}
+.mapped #mapObj *{pointer-events:none!important}
+.mapped #mapObj text,.mapped #mapObj circle{opacity:.43}
+.pin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;width:var(--hit);height:var(--hit)}
+.pin:before{content:'';width:62%;height:62%;background:var(--color);border-radius:50%;border:2px solid white;box-shadow:0 1px 4px #0b243999}
+.pin:hover,.pin:focus,.pin.active{z-index:2;opacity:1;outline:2px solid #153f37;background:white}
+.pin:hover:before,.pin:focus:before,.pin.active:before{width:77%;height:77%}
+#mapTip{position:absolute;z-index:4;max-width:min(290px,80%);background:#102f28;color:white;padding:8px 12px;border-radius:7px;font-size:14px;font-weight:bold;pointer-events:none}
+.maptools{position:absolute;right:13px;top:13px;display:grid;border-radius:9px;background:white;box-shadow:0 1px 9px #1235;z-index:3;overflow:hidden}
+.maptools button{justify-content:center;width:42px;height:42px;font-size:25px}
+.maptools button+button{border-top:1px solid #dde5de}
+.maptools button:hover{background:#edf4e9}.maptools button:disabled{color:#98aba3}
+#atlasPanel.large{position:fixed;inset:0;transform:none;width:100%;height:100dvh;z-index:20;display:flex;flex-direction:column}
+.large .mapbar{padding:10px}.large #mapbox{flex:1;aspect-ratio:auto;border-radius:0}
+body:has(.large){overflow:hidden}
+@media(max-width:850px){.mapbar{flex-wrap:wrap;gap:7px}.legend{order:3;width:100%;justify-content:center;font-size:13px}.brand img{width:43px;height:47px}.modes button{font-size:13px;padding:8px}.maptools{right:6px;top:6px}.maptools button{width:34px;height:34px;font-size:21px}.finder input{font-size:16px;padding:7px}#hint{display:none}}
+@media(max-width:580px){.mapbar{justify-content:center}.legend{gap:12px;font-size:12px}.finder{width:100%}#found{width:100%}#mapbox{aspect-ratio:1.37}.brand img{width:36px}.modes{width:100%}.modes button{flex:auto;justify-content:center}.modes button:last-child{flex:1.6}.intro p{margin-inline:7px}}
+.pin span{display:none;pointer-events:none}
+.closeup .pin span:not([hidden]){display:block;position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:700;line-height:21px;text-align:center;color:#173436;text-shadow:0 0 2px white,0 0 3px white,1px 1px 2px white,-1px -1px 2px white}
+.closeup.mapped #mapObj text,.closeup.mapped #mapObj circle{opacity:.08}
+#mapObj g[pointer-events]>path:not([transform]){vector-effect:non-scaling-stroke}
+.closeup.mapped #mapObj g[pointer-events]>text,.closeup.mapped #mapObj circle,.closeup.mapped #mapObj g[pointer-events]>path[transform]{display:none}
+.mapped #mapObj g[transform] text{opacity:1}
+@media(max-aspect-ratio:1/1){.large #mapbox{min-height:0;max-height:94vw;width:100%;margin:auto}.large{background:#eff5ee!important}}

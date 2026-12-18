@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 104">
+<title>Carolina palmetto</title>
+<g fill="#104c39">
+<path d="M46 33Q49 72 38 98Q46 101 56 98Q50 77 51 33Z"/>
+<path id="outer" d="M49 35C30 18 5 31 1 55L11 45 9 51 19 42 17 47 28 40 27 44 39 38Z"/>
+<path id="mid" d="M50 36C45 15 21 9 4 24L19 22 15 26 28 24 24 28 35 28 33 30Z"/>
+<path id="low" d="M48 35Q18 35 19 68L26 55 26 61 32 50 33 54 39 44 39 48Z"/>
+<g transform="translate(96) scale(-1 1)"><use href="#outer"/><use href="#mid"/><use href="#low"/></g>
+<path d="M48 35Q47 10 30 4L35 15 32 14 40 24 37 24ZM49 32Q48 7 65 1L60 12 64 10 56 21 59 20Z"/>
+</g></svg>
