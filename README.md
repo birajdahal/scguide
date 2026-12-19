@@ -1,14 +1,57 @@
 # Explore South Carolina
 
-This repository contains a static travel guide with 122 destinations. GitHub Pages serves the files in `docs/`. No build, API key, or custom domain is required.
+This repository contains a static travel guide with 122 destinations. GitHub Pages serves the files in `docs/`. No build, API key, or custom domain is required. The website is an independent travel guide.
+
+## Data sources and licensing
+
+The website uses local files that contain OpenStreetMap geometry, building attributes, terrain elevation and geographic context. The browser renders the maps directly from these files. It does not need a live OpenStreetMap tile service or an Overpass API request.
+
+© OpenStreetMap contributors. The OSM-derived map databases are subject to the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [LICENSE-DATA.md](LICENSE-DATA.md) for the data license, attribution, reuse terms and the NSI publication note.
+
+| Source | Data used |
+| --- | --- |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright), via [Geofabrik](https://download.geofabrik.de/north-america/us/south-carolina.html) | December 17, 2026 extract. Building footprints, roads, paths, parks, waterways, coastline, names and available height tags. |
+| [USACE National Structure Inventory](https://www.hec.usace.army.mil/confluence/nsi/) | Public inventory height and story values matched to OSM building footprints. Some heights are estimates. |
+| [USGS 3DEP](https://www.usgs.gov/3d-elevation-program/) | Public-domain 1/3 arc-second digital elevation models, resampled to the grids below. |
+| [U.S. Census Bureau TIGER/Line®](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) | 2024 and 2025 water-body and boundary data. |
+| [2024 Census Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html) | Town and destination locations. |
+| [Natural Earth](https://www.naturalearthdata.com/) and [Plotly county GeoJSON](https://github.com/plotly/datasets/blob/master/geojson-counties-fips.json) | Statewide map context. |
+| Wikimedia Commons | Destination photographs. Individual credits and license links are in [docs/credits.html](docs/credits.html). |
+
+**Publication note:** The 2026 NSI public API is available, but express permission to redistribute its attributes in the combined ODbL database has not been independently confirmed. Verify that source's redistribution terms before publishing the combined databases. See the NSI section of [LICENSE-DATA.md](LICENSE-DATA.md).
+
+### Map databases
+
+All six map databases and their separate terrain grids are in [`docs/city/`](docs/city/).
+
+| Area | Geometry database | Terrain grid | Grid spacing |
+| --- | --- | --- | ---: |
+| Charleston area | [charleston.bin](docs/city/charleston.bin) | [charleston.dem](docs/city/charleston.dem) | 18 m |
+| Greenville | [greenville.bin](docs/city/greenville.bin) | [greenville.dem](docs/city/greenville.dem) | 10 m |
+| Myrtle Beach & Conway | [myrtle_beach.bin](docs/city/myrtle_beach.bin) | [myrtle_beach.dem](docs/city/myrtle_beach.dem) | 18 m |
+| Columbia | [columbia.bin](docs/city/columbia.bin) | [columbia.dem](docs/city/columbia.dem) | 14 m |
+| Congaree National Park | [congaree.bin](docs/city/congaree.bin) | [congaree.dem](docs/city/congaree.dem) | 10 m |
+| Clemson University | [clemson.bin](docs/city/clemson.bin) | [clemson.dem](docs/city/clemson.dem) | 10 m |
+
+The `.bin` files contain gzip-compressed UTF-8 JSON. Geometry coordinates use local offsets in decimeters. The building metadata includes height in meters, height source, available story count and OSM identification.
+
+The `.dem` files contain gzip-compressed binary elevation grids. The header stores the grid dimensions, sample spacing and elevation scale. The [format specification](docs/city/format.txt) documents both file formats.
+
+### Height estimates and data quality
+
+The map uses available OSM building height tags, matched public NSI height values and estimates of three meters per story. A building with unknown height appears gray. Terrain elevation is separate from the building height. Grid spacing indicates the spacing of samples and is not a guarantee of elevation accuracy.
+
+The maps are snapshots and do not update automatically. The statewide destination locations and regional boundaries are approximate. Some destination coordinates come from Wikipedia or manual estimates. The website is intended for travel planning.
 
 ## Publish with GitHub Pages
 
 1. Create a GitHub repository, for example `explore-sc`. A public repository works with GitHub Free. Use a public repository only if you intend to share the files publicly.
-2. Upload this README and the entire `docs` folder to the root of the repository. Commit to `main`. Confirm that `docs/index.html` exists.
+2. Upload this README, `LICENSE-DATA.md` and the entire `docs` folder to the root of the repository. Commit to `main`. Confirm that `docs/index.html` exists.
 3. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
 4. Select **main** and **/docs**. Click **Save**.
 5. Check the deployment in **Actions**. When it finishes, use **Visit site** in **Settings → Pages**.
+
+The published site is approximately 45 MiB. The [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) currently allow sites up to 1 GB, with a soft bandwidth limit of 100 GB per month.
 
 The usual address is `https://YOUR-USERNAME.github.io/explore-sc/`. Replace the username and repository name as needed. Later commits to `main` update the site.
 
@@ -22,8 +65,7 @@ Select **Destinations**. Search for Charleston City Market, select the result, a
 
 Keep file names and relative paths intact. The directory uses `guides.js` and `app.js`. The map uses `atlas.js` and `locations.js`. Keep the destination names in both data sets identical. The map artwork is inline in `index.html`.
 
-
-Keep the image, map, and font credits in [credits.html](docs/credits.html) and [OFL.txt](docs/OFL.txt). Map locations are approximate.
+Keep LICENSE-DATA.md and the image, map, and font credits in [credits.html](docs/credits.html) and [OFL.txt](docs/OFL.txt). Map locations are approximate.
 
 [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
