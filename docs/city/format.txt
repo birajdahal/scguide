@@ -1,0 +1,12 @@
+Each .bin file is gzip-compressed UTF-8 JSON. Use a gzip reader to decode it.
+Each record in items contains [layer, paths, name, metadata].
+Each path contains alternating x and y values in decimeters.
+Longitude = west + x / (10 * dx). Latitude = north - y / 1109500.
+For polygons the first path is the exterior. Other paths mark holes.
+Building metadata contains [height in meters, source, stories, ground elevation in meters, type, OSM ID, inventory match, part, address]. A null height means unknown.
+Other named OSM features include [category, OSM ID].
+© OpenStreetMap contributors, ODbL 1.0. Additional data from USACE NSI and US Census TIGER/Line. See ../credits.html.
+
+Each .dem file is gzip compressed. The first four little-endian unsigned 16-bit values are grid columns, rows, sample spacing in meters, and units per meter. Read signed 16-bit values in row order. Add differences within each row starting from zero. Divide the running sum by units per meter. The northwest origin matches the corresponding .bin. Rows increase southward. Source USGS 3DEP 1/3 arc-second DEM.
+
+Bridge and pier records use span for a line and deck for an area. Metadata gives category, OSM ID, display width in meters, structure and highway type. Width may be estimated. Waterfalls use falls. Coastlines use coast. The Myrtle Beach ocean polygon closes offshore for display.

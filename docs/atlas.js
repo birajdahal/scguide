@@ -5,7 +5,7 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 const pins=D.map(([name,r,p,m,t,k,url,type],i)=>{
  const el=document.createElement('a'), [lat,lon]=locationsSC[name]
  el.href=url;el.target='_blank';el.rel='noopener';el.className='pin kind'+['Town or island','State park','Attraction'].indexOf(type)
- el.setAttribute('aria-label',name+' guide');el.dataset.index=i
+ el.setAttribute('aria-label',name+' guide, '+type);el.dataset.index=i
  el.onmouseenter=()=>{if(!touches.size)label(i)}
  el.onmouseleave=()=>label(selected)
  el.onfocus=()=>{if(el.matches(':focus-visible')){if(!visible(i))focusPin(i);else label(i)}}
@@ -26,18 +26,18 @@ function label(i){
 const svg=$('mapObj'), artwork=[...svg.querySelectorAll('g[pointer-events] > text, g[pointer-events] > circle, g[pointer-events] > g, g[pointer-events] > path[transform]')]
 const names=artwork.map(el=>[el,el.getAttribute('transform')||'',el.getAttribute('x')||el.getAttribute('cx')||0,el.getAttribute('y')||el.getAttribute('cy')||0])
 function draw(){
- raf=0;w=box.clientWidth;h=box.clientHeight
+ raf=0;if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight
  x=clamp(x,w*(1-z),0);y=clamp(y,h*(1-z),0)
  svg.setAttribute('viewBox',[-x*1000/(w*z),-y*445/(h*z),1000/z,445/z].join(' '))
- const scale=Math.min(1,Math.max(1.35,1050/w)/z)
+ const scale=Math.min(.79,Math.max(.97,790/w)/z)
  for(const [el,t,px,py] of names){
-  el.setAttribute('transform',t+' translate('+px+' '+py+') scale('+scale+') translate('+(-px)+' '+(-py)+')')
+  el.setAttribute('transform',t+' translate('+px+' '+py+') scale('+(scale*1000*h/(445*w))+' '+scale+') translate('+(-px)+' '+(-py)+')')
  }
  box.classList.toggle('closeup',z>2.2)
  box.style.cursor=z>1?'grab':'default'
  $('zoomOut').disabled=z<=1;$('zoomIn').disabled=z>=20
  if(!mode)return
- const gap=clamp(Math.sqrt(w*z)*.61,12,30)
+ const gap=clamp(Math.sqrt(w*z)*.72,14,30)
  layer.style.setProperty('--hit',gap+'px')
  const active=[]
  for(let p of pins){
@@ -153,6 +153,6 @@ function up(e){touches.delete(e.pointerId)}
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)
 box.addEventListener('click',e=>{if(drag&&e.detail&&!e.target.closest('button')){e.stopPropagation();e.preventDefault()}},true)
 box.ondragstart=e=>e.preventDefault()
-new ResizeObserver(()=>{if(w&&h){x*=box.clientWidth/w;y*=box.clientHeight/h}draw()}).observe(box)
+new ResizeObserver(()=>{if(w&&h&&box.clientWidth){x*=box.clientWidth/w;y*=box.clientHeight/h}draw()}).observe(box)
 draw()
 })()

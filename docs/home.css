@@ -1,0 +1,90 @@
+.welcome,.homeBody{width:var(--atlas-width,min(96vw,1160px));position:relative;left:50%;transform:translateX(-50%);font-family:DM,Arial,sans-serif}
+.welcome{display:flex;gap:16px;align-items:center;background:#163f33;color:white;padding:20px 26px;border-radius:14px}
+.welcome h1,.homeBody h2,.homeBody h3{font:bold clamp(26px,2.45vw,36px)/1.1 Georgia,serif;letter-spacing:-.85px;margin:0}
+.welcome h1{font-size:clamp(22px,2.2vw,30px)}
+.welcome>div button{font-size:14px;color:#f7d894;margin-top:5px}
+.welcome form{margin:0 0 0 auto;width:min(40%,440px);padding:4px 4px 4px 12px;border-radius:9px}
+.welcome input{width:0;min-width:0;flex:1;font-size:16px;padding:5px 0;border:0;background:none}
+.welcome form button{padding:9px 16px;border:0;background:#e8f1e8;color:#163f33}
+.welcome .planTrip{padding:12px 17px;border-radius:9px;background:#ffdb95;color:#14382c;white-space:nowrap;font-size:15px}
+.homeBody section{padding:0;text-align:left;margin:44px 0}
+.homeBody .regionsBlock{margin-top:23px}
+.regionsBlock h2,.headingRow{margin-bottom:18px}
+#areas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scRegion,.leadLink{display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:flex-end;justify-content:space-between;color:white;border-radius:14px;background:#173f32;text-align:left;padding:22px;font:bold 29px Georgia}
+.scRegion{height:clamp(185px,18vw,245px)}
+.scRegion img,.leadLink img,.scRegion:before,.leadLink:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.scRegion:before,.leadLink:before{content:'';z-index:-1;background:linear-gradient(transparent 15%,#051e18e8)}
+.scRegion:hover,.leadLink:hover,.sideLink:hover{opacity:1}
+.scRegion:hover img,.leadLink:hover img{transform:scale(1.04)}
+.scRegion small,.sideLink small{display:block;font:normal 14px DM,Arial;margin-top:5px}
+.scRegion svg{width:34px;height:34px;padding:7px;border:1px solid #fff9;border-radius:50%}
+.headingRow{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.switches,#guideOptions{display:flex;gap:5px}
+.switches button,#guideOptions button{padding:10px 15px;font-size:15px;border-radius:30px;color:#365548;background:#edf3ed}
+.homeBody button[aria-pressed=true],#guideOptions button[aria-pressed=true]{background:#174735;color:white}
+.featureGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+.leadLink{height:100%;min-height:415px;text-decoration:none;padding:30px}
+.leadLink:before{background:linear-gradient(transparent 12%,#041b15f7)}
+.leadLink small,.leadLink b,.leadLink span span,.leadLink em{display:block}
+.leadLink b{font-size:clamp(32px,3.2vw,48px);line-height:1.05;margin:8px 0}
+.leadLink small{color:#ffdc93;font:bold 12px DM;letter-spacing:2px;text-transform:uppercase}
+.leadLink span span{font:16px/1.5 DM,Arial;max-width:485px}
+.leadLink em{font:bold 15px DM;margin-top:18px}
+.sidePlaces,#morePlaces{display:flex;flex-direction:column}
+#morePlaces{flex:1}
+.sideLink{flex:1;display:flex;align-items:center;gap:18px;border-bottom:1px solid #dae5dd;text-decoration:none;font:bold 21px Georgia;min-height:78px;padding:9px 0}
+.sideLink:first-child{padding-top:0}
+.sideLink img{width:92px;height:62px;border-radius:9px;object-fit:cover}
+.sideLink small{color:#50695e}
+.sideLink svg{margin-left:auto}
+.sideLink:hover span,.guideContent a:hover,.guideContent button:hover,#moreLink>*:hover{text-decoration:underline}
+.pair .sideLink{display:grid;grid-template-columns:1fr auto;gap:6px;padding-bottom:14px}
+.pair img{grid-column:1/-1;width:100%;height:119px}
+#moreLink>*{display:inline-block;font-weight:bold;text-decoration:none;color:#136750;margin-top:16px}
+.homeBody .resourceHub{display:grid;grid-template-columns:260px 1fr;gap:28px;background:#edf3eb;padding:28px;border-radius:17px;margin-bottom:0}
+#guideOptions{flex-direction:column;margin-top:20px}
+#guideOptions button{justify-content:space-between;border-radius:8px}
+#guideOptions button:after{content:'›';font-size:19px}
+#guideOptions button:hover:not([aria-pressed=true]){background:white}
+.resourcePanel{display:flex;background:white;overflow:hidden;border-radius:13px}
+#guidePhoto{width:32%;object-fit:cover;min-height:100%}
+.guideContent{flex:1;align-self:center;padding:26px;min-width:0}
+.guideContent h3{font-size:26px;margin-bottom:17px}
+.guideContent>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.guideContent a,.guideContent button{display:flex;gap:5px;align-items:center;justify-content:space-between;min-height:53px;border-top:1px solid #ddd;text-align:left;font:bold 15px DM;text-decoration:none;color:#215948}
+.guideContent a:after{content:'↗'}
+.guideContent div button:after{content:'→'}
+@media(max-width:1000px){#guidePhoto{display:none}.featureGrid{gap:20px}.welcome{padding:15px}.homeBody .resourceHub{grid-template-columns:210px 1fr;padding:18px;gap:15px}.scRegion{padding:14px;font-size:23px}}
+@media(max-width:800px){
+.welcome{flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px}
+.welcome form{order:3;width:100%;max-width:none;padding:3px 3px 3px 12px}
+.welcome h1{font-size:20px}.welcome>div button{font-size:12px;margin-top:2px}
+.welcome .planTrip{padding:9px;font-size:13px}
+#areas{gap:8px}.scRegion svg{display:none}.scRegion small{font-size:12px}
+.homeBody section{margin:30px 0}.homeBody .regionsBlock{margin-top:14px}
+.guideContent{padding:18px}.sideLink{font-size:18px;gap:10px}.sideLink img{width:68px}.pair img{width:100%}.leadLink{padding:20px}
+}
+@media(max-width:660px){
+.welcome{padding:9px;gap:6px}.welcome h1{font-size:clamp(16px,5vw,21px)}.welcome form button{font-size:13px;padding:6px 12px}
+.homeBody h2{font-size:25px}.homeBody .regionsBlock{margin-top:11px}
+#areas,.featureGrid,.homeBody .resourceHub{grid-template-columns:1fr}
+.scRegion{height:132px;font-size:25px;padding:16px}.scRegion svg{display:block}
+.regionsBlock h2,.headingRow{margin-bottom:12px}
+.leadLink{min-height:330px}.leadLink span span{font-size:14px}
+.featureGrid{gap:12px}.sideLink img{width:84px}.pair .sideLink{display:flex;gap:10px}.pair img{height:62px}
+.switches,#guideOptions{flex-direction:row;flex-wrap:wrap;margin:0;gap:5px}
+.switches button,#guideOptions button{font-size:13px;padding:9px 10px}
+.homeBody .resourceHub{padding:14px}.guideMenu h2{margin-bottom:14px}#guideOptions button:after{display:none}
+.guideContent>div{column-gap:12px}.guideContent a,.guideContent button{font-size:13px}
+}
+@media(max-width:580px) and (max-height:625px){
+ .welcome{padding:7px;gap:4px}
+ .welcome .planTrip{padding:7px;font-size:12px}
+ .welcome form{padding-block:2px}
+ .homeBody .regionsBlock{margin-top:8px}
+ .homeBody h2{font-size:22px}
+}
+.regionsBlock h2 a{display:inline-flex;align-items:center;gap:.45em;text-decoration:none}
+.regionsBlock h2 a::after{content:"";width:.32em;height:.32em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.06em) rotate(45deg)}
+.regionsBlock h2 a:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
