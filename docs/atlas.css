@@ -25,6 +25,8 @@ header.wrap,#atlasPanel,.intro{width:min(96vw,1520px);position:relative;left:50%
 #base{transform-origin:0 0}
 #mapObj{height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
 #points{pointer-events:none}
+#mapObj .regionGuide{pointer-events:all;cursor:pointer}
+#mapObj .regionGuide:is(:hover,:focus-visible) text{text-decoration:underline}
 .mapped #mapObj *{pointer-events:none!important}
 .mapped #mapObj text,.mapped #mapObj circle{opacity:.43}
 .pin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;width:var(--hit);height:var(--hit)}

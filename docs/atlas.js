@@ -25,6 +25,20 @@ function label(i){
 }
 const svg=$('mapObj'), artwork=[...svg.querySelectorAll('g[pointer-events] > text, g[pointer-events] > circle, g[pointer-events] > g, g[pointer-events] > path[transform]')]
 const names=artwork.map(el=>[el,el.getAttribute('transform')||'',el.getAttribute('x')||el.getAttribute('cx')||0,el.getAttribute('y')||el.getAttribute('cy')||0])
+// Keep the original artwork in names so each marker and caption still scales around its own center.
+const guideLinks=[]
+for(const mark of artwork.filter(el=>el.matches('circle,path'))){
+ const caption=mark.nextElementSibling
+ if(!caption?.matches('text'))continue
+ const pin=pins.find(p=>D[p.i][0]===caption.textContent)
+ if(!pin)continue
+ const link=document.createElementNS(svg.namespaceURI,'a')
+ link.setAttribute('class','regionGuide')
+ for(const attr of ['href','target','rel','aria-label'])link.setAttribute(attr,pin.el.getAttribute(attr))
+ mark.before(link)
+ link.append(mark,caption)
+ guideLinks.push(link)
+}
 function draw(){
  raf=0;if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight
  x=clamp(x,w*(1-z),0);y=clamp(y,h*(1-z),0)
@@ -87,6 +101,7 @@ function zoom(next,cx=w/2,cy=h/2){
 function reset(){x=y=0;z=1;selected=-1;q.value='';results.hidden=true;schedule()}
 function setMode(b){
  mode=b;box.classList.toggle('mapped',b)
+ for(const link of guideLinks)link.setAttribute('tabindex',b?'-1':'0')
  $('regionsMode').setAttribute('aria-pressed',!b);$('placesMode').setAttribute('aria-pressed',b)
  layer.hidden=panel.querySelector('.legend').hidden=panel.querySelector('.finder').hidden=!b
  $('hint').hidden=b;tip.hidden=results.hidden=true
