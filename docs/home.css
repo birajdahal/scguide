@@ -85,6 +85,9 @@
  .homeBody .regionsBlock{margin-top:8px}
  .homeBody h2{font-size:22px}
 }
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+}
 .regionsBlock h2 a{display:inline-flex;align-items:center;gap:.45em;text-decoration:none}
 .regionsBlock h2 a::after{content:"";width:.32em;height:.32em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.06em) rotate(45deg)}
 .regionsBlock h2 a:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}

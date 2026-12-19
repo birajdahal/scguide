@@ -24,12 +24,15 @@ function label(i){
  tip.style.top=(p.b<tip.offsetHeight+20?p.b+16:p.b-tip.offsetHeight-16)+'px'
 }
 const svg=$('mapObj'), artwork=[...svg.querySelectorAll('g[pointer-events] > text, g[pointer-events] > circle, g[pointer-events] > g, g[pointer-events] > path[transform]')]
-const names=artwork.map(el=>[el,el.getAttribute('transform')||'',el.getAttribute('x')||el.getAttribute('cx')||0,el.getAttribute('y')||el.getAttribute('cy')||0])
-// Keep the original artwork in names so each marker and caption still scales around its own center.
+const captionOrigins=new Map()
 const guideLinks=[]
 for(const mark of artwork.filter(el=>el.matches('circle,path'))){
  const caption=mark.nextElementSibling
  if(!caption?.matches('text'))continue
+ // Scale the label around its marker, including the translated star for Columbia.
+ const center=new DOMPoint(mark.cx?.baseVal.value||0,mark.cy?.baseVal.value||0)
+ const transform=mark.transform.baseVal.consolidate()
+ captionOrigins.set(caption,transform?center.matrixTransform(transform.matrix):center)
  const pin=pins.find(p=>D[p.i][0]===caption.textContent)
  if(!pin)continue
  const link=document.createElementNS(svg.namespaceURI,'a')
@@ -39,6 +42,10 @@ for(const mark of artwork.filter(el=>el.matches('circle,path'))){
  link.append(mark,caption)
  guideLinks.push(link)
 }
+const names=artwork.map(el=>{
+ const origin=captionOrigins.get(el)
+ return [el,el.getAttribute('transform')||'',origin?.x??el.getAttribute('x')??el.getAttribute('cx')??0,origin?.y??el.getAttribute('y')??el.getAttribute('cy')??0]
+})
 function draw(){
  raf=0;if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight
  x=clamp(x,w*(1-z),0);y=clamp(y,h*(1-z),0)

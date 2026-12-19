@@ -47,7 +47,7 @@ body:has(.large){overflow:hidden}
 .closeup .pin span:not([hidden]){display:block;position:absolute;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:700;line-height:21px;text-align:center;color:#173436;text-shadow:0 0 2px white,0 0 3px white,1px 1px 2px white,-1px -1px 2px white}
 .closeup.mapped #mapObj text,.closeup.mapped #mapObj circle{opacity:.08}
 #mapObj g[pointer-events]>path:not([transform]){vector-effect:non-scaling-stroke}
-.closeup.mapped #mapObj g[pointer-events]>text,.closeup.mapped #mapObj circle,.closeup.mapped #mapObj g[pointer-events]>path[transform]{display:none}
+.closeup.mapped #mapObj g[pointer-events]>text,.closeup.mapped #mapObj circle,.closeup.mapped #mapObj .regionGuide{display:none}
 .mapped #mapObj g[transform] text{opacity:1}
 @media(max-aspect-ratio:1/1){.large #mapbox{min-height:0;max-height:94vw;width:100%;margin:auto}.large{background:#eff5ee!important}}
 
